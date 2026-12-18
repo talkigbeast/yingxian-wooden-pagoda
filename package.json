@@ -1,0 +1,27 @@
+{
+  "name": "yingxian-pagoda-3d",
+  "version": "1.0.0",
+  "description": "应县木塔（佛宫寺释迦塔）程序化三维数字造像页面",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2020 --outfile=dist/app.js --log-level=warning",
+    "serve": "python -m http.server 8765",
+    "test": "echo \"Open index.html or run npm run serve\""
+  },
+  "keywords": [
+    "yingxian",
+    "wooden pagoda",
+    "three.js",
+    "3d",
+    "chinese architecture"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "three": "^0.170.0",
+    "esbuild": "^0.28.2",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "@fontsource/ma-shan-zheng": "^5.3.2"
+  }
+}

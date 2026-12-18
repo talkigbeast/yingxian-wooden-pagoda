@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>应县木塔 · 佛宫寺释迦塔｜千年木构的三维数字造像</title>
+<meta name="description" content="应县木塔（佛宫寺释迦塔）三维互动数字模型：按真实测绘数据程序化建模，支持鸟瞰飞览、第一人称入塔漫游与结构解剖，附斗拱、壁画、倾斜监测与保护数据。">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%226%22 fill=%22%239d3426%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23f8ecd8%22 font-family=%22serif%22%3E辽%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- ===================== SVG 图标库 ===================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-view" viewBox="0 0 24 24"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-front" viewBox="0 0 24 24"><path d="M12 2l2.2 3.2h-4.4L12 2zM8.2 6h7.6l1.3 2H6.9L8.2 6zM6.2 10h11.6l1.5 2.4H4.7L6.2 10zM4.8 14.8h14.4l1.4 2.2H3.4l1.4-2.2zM9 17v4h6v-4"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 2.6l6.6 2.8 2.8 6.6-2.8 6.6L12 21.4l-6.6-2.8L2.6 12l2.8-6.6L12 2.6z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 5.5v3M12 15.5v3M5.5 12h3M15.5 12h3"/></symbol>
+  <symbol id="i-base" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-3.2h4v-3.1h4v-3.1h4V8h2.5M4 8.5h5"/></symbol>
+  <symbol id="i-bracket" viewBox="0 0 24 24"><path d="M3 4.5h18M5 4.5v3h4v-3M15 4.5v3h4v-3M9 7.5h6v3H9zM4 10.5h16v3H4zM6.5 13.5v3h11v-3M4.5 20.5h15"/></symbol>
+  <symbol id="i-finial" viewBox="0 0 24 24"><path d="M12 2v2.4M9.4 5.2h5.2l-.9 2.8h-3.4l-.9-2.8zM8 9h8l-1.3 3h-5.4L8 9zM10 12.8h4v4.4h-4zM7 20.2h10"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.8 3.8v4.4h-4.4"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 21c0-3.8 3.4-6 7.5-6s7.5 2.2 7.5 6"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.2h16M9.2 9.2V20M14.8 4v5.2"/></symbol>
+  <symbol id="i-explode" viewBox="0 0 24 24"><path d="M12 2.2l8.2 3.5L12 9.2 3.8 5.7 12 2.2z"/><path d="M3.8 11.4L12 14.9l8.2-3.5M3.8 16.2L12 19.7l8.2-3.5M12 9.2v2.4M12 14.9v1.4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-cloudsun" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M9 2.6v1.7M3.1 8.5h1.7M4.8 4.3l1.2 1.2M13.2 4.3l-1.2 1.2M14.5 16.2h3.3a2.8 2.8 0 0 0 .4-5.6 4.6 4.6 0 0 0-8.8-.8 3.3 3.3 0 0 0 .9 6.4h4.2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 7.2 7.2 0 1 0 20 14.6z"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4.2v4.6h-4.6"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.6 3.7V5.8L7.6 9.5H4zM15.8 9a4.2 4.2 0 0 1 0 6M18.4 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V5.5L14 3v18M14 3.5l5 2V21M3 21h18M11 12h.01"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v4"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8zM8 12h8M12 8v8"/></symbol>
+</svg>
+
+<!-- ===================== 加载屏 ===================== -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-bg"></div>
+  <div class="loader-inner">
+    <div class="loader-seal">辽</div>
+    <div class="loader-title">应县木塔</div>
+    <div class="loader-sub">佛宫寺释迦塔 · 数字造像</div>
+    <div class="loader-progress"><div class="loader-bar" id="loader-bar"></div></div>
+    <div class="loader-row"><span id="loader-text">研墨 · 题写匾额</span><span><b id="loader-pct">00</b> / 100</span></div>
+    <div class="loader-foot">辽清宁二年（1056） · 山西应县</div>
+  </div>
+</div>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero" data-scroll aria-label="回到顶部">
+    <span class="brand-seal">辽</span>
+    <span class="brand-text"><b>应县木塔</b><small>佛宫寺释迦塔 · 数字造像</small></span>
+  </a>
+  <nav class="nav-links" aria-label="章节导航">
+    <a href="#section-intro" data-scroll>千年一塔</a>
+    <a href="#section-structure" data-scroll>明五暗四</a>
+    <a href="#section-dougong" data-scroll>斗拱博物馆</a>
+    <a href="#section-guardian" data-scroll>倾斜与守护</a>
+    <a href="#section-gallery" data-scroll>实景图集</a>
+    <a href="#section-notes" data-scroll>建模说明</a>
+  </nav>
+  <div class="topbar-actions">
+    <button class="pill-btn" id="btn-rotate" type="button" title="自动环绕木塔"><svg class="ic"><use href="#i-rotate"/></svg><span class="btn-label">自动环绕</span></button>
+    <button class="pill-btn" id="btn-sound" type="button" title="开启或关闭风声与风铃"><svg class="ic"><use href="#i-sound"/></svg><span class="sound-label">风铃 · 静</span></button>
+    <button class="pill-btn icon-only" id="btn-fullscreen" type="button" title="全屏" aria-label="全屏"><svg class="ic"><use href="#i-full"/></svg></button>
+  </div>
+</header>
+
+<div id="scroll-progress"></div>
+
+<!-- ===================== 首屏 3D 舞台 ===================== -->
+<section class="hero" id="hero">
+  <canvas id="scene" aria-label="应县木塔三维模型"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-copy" id="hero-copy">
+    <div class="eyebrow">辽 · 清宁二年（1056）始建</div>
+    <h1 class="hero-title">应县木塔</h1>
+    <div class="hero-subtitle"><span>佛宫寺释迦塔</span><i></i><span>YINGXIAN WOODEN PAGODA</span></div>
+    <p class="hero-lede">九百七十载，六重檐、五层楼、四百一十六朵斗拱。全塔不用一颗铁钉，以榫卯相扣，在华北的风与地震里，把自己站成了世界上最高、最古老的木塔。</p>
+    <div class="hero-stats">
+      <div class="hs-item"><b>67.31<em>m</em></b><small>通高 · 复原设计口径</small></div>
+      <div class="hs-item"><b>明五暗四</b><small>外观五层六檐 · 内部九层</small></div>
+      <div class="hs-item"><b>54<em>种</em></b><small>斗拱形制 · 416 朵铺作</small></div>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" id="cta-fp" type="button"><svg class="ic"><use href="#i-door"/></svg>推门入塔 · 第一视角</button>
+      <button class="btn btn-ghost" id="cta-orbit" type="button"><svg class="ic"><use href="#i-view"/></svg>飞览鸟瞰</button>
+    </div>
+    <div class="hero-hint">
+      <span><svg class="ic"><use href="#i-mouse"/></svg>拖动环视</span>
+      <span>滚轮缩放</span>
+      <span>右键平移</span>
+      <span class="hint-sep"></span>
+      <span>1–6 机位 · 双击构件聚焦 · F 入塔 · C 解剖 · E 爆炸</span>
+    </div>
+  </div>
+
+  <div class="hero-vertical">佛宫寺释迦塔 · 世界最高木塔</div>
+
+  <!-- 3D 标注热点 -->
+  <div class="hotspot-layer" id="hotspot-layer"></div>
+  <!-- 剖视标注 -->
+  <div class="cut-label-layer" id="cut-label-layer"></div>
+  <!-- 爆炸分解层标签 -->
+  <div class="exp-label-layer" id="exp-label-layer"></div>
+
+  <!-- 层位自由聚焦条 -->
+  <div class="layer-focus" id="layer-focus" role="toolbar" aria-label="层位聚焦">
+    <span class="lf-kicker">层位聚焦</span>
+    <button type="button" data-flayer="all" class="active">全景</button>
+    <button type="button" data-flayer="platform">台基</button>
+    <button type="button" data-flayer="f1">一层</button>
+    <button type="button" data-flayer="f2">二层</button>
+    <button type="button" data-flayer="f3">三层</button>
+    <button type="button" data-flayer="f4">四层</button>
+    <button type="button" data-flayer="f5">五层</button>
+    <button type="button" data-flayer="finial">塔刹</button>
+  </div>
+  <!-- 自由聚焦信息条 -->
+  <div class="focus-chip" id="focus-chip" aria-live="polite">
+    <span class="fc-kicker">聚焦</span>
+    <div class="fc-text"><b id="fc-title"></b><small id="fc-sub"></small></div>
+    <button id="fc-clear" type="button">解除聚焦</button>
+  </div>
+
+  <!-- 热点说明面板 -->
+  <aside class="hs-panel" id="hs-panel" aria-live="polite">
+    <button class="hs-close" id="hs-close" aria-label="关闭说明"><svg class="ic"><use href="#i-close"/></svg></button>
+    <div class="hs-kicker">模型标注</div>
+    <h3 id="hs-title"></h3>
+    <div class="hs-body" id="hs-body"></div>
+    <button class="hs-action" id="hs-action" type="button">前往细部</button>
+  </aside>
+
+  <!-- 底部视角坞 -->
+  <div class="dock" id="dock" role="toolbar" aria-label="视角与天光控制">
+    <div class="dock-group" aria-label="机位">
+      <button data-view="overview" class="active" type="button" title="全景（1）"><svg class="ic"><use href="#i-view"/></svg><span>全景</span></button>
+      <button data-view="front" type="button" title="南立面正视（2）"><svg class="ic"><use href="#i-front"/></svg><span>正视</span></button>
+      <button data-view="top" type="button" title="俯瞰八角平面（3）"><svg class="ic"><use href="#i-top"/></svg><span>俯瞰</span></button>
+      <button data-view="base" type="button" title="台基与副阶（4）"><svg class="ic"><use href="#i-base"/></svg><span>塔基</span></button>
+      <button data-view="brackets" type="button" title="斗拱细部（5）"><svg class="ic"><use href="#i-bracket"/></svg><span>斗拱</span></button>
+      <button data-view="finial" type="button" title="塔刹（6）"><svg class="ic"><use href="#i-finial"/></svg><span>塔刹</span></button>
+    </div>
+    <div class="dock-sep"></div>
+    <div class="dock-group" aria-label="观看模式">
+      <button data-mode="orbit" type="button" title="鸟瞰环绕"><svg class="ic"><use href="#i-orbit"/></svg><span>鸟瞰</span></button>
+      <button data-mode="fp" type="button" title="第一人称入塔（F）"><svg class="ic"><use href="#i-person"/></svg><span>第一视角</span></button>
+      <button data-mode="cutaway" type="button" title="剖开看明五暗四（C）"><svg class="ic"><use href="#i-cut"/></svg><span>结构解剖</span></button>
+      <button data-mode="explode" type="button" title="爆炸分解：按层 / 按构件 / 至基础件（E）"><svg class="ic"><use href="#i-explode"/></svg><span>爆炸分解</span></button>
+    </div>
+    <div class="dock-sep"></div>
+    <div class="dock-group" aria-label="天光">
+      <button data-time="golden" class="active" type="button" title="夕照"><svg class="ic"><use href="#i-cloudsun"/></svg><span>夕照</span></button>
+      <button data-time="day" type="button" title="晴昼"><svg class="ic"><use href="#i-sun"/></svg><span>晴昼</span></button>
+      <button data-time="night" type="button" title="夜阑"><svg class="ic"><use href="#i-moon"/></svg><span>夜阑</span></button>
+    </div>
+  </div>
+
+  <!-- 爆炸分解控制条 -->
+  <aside class="exp-panel" id="exp-panel" aria-label="爆炸分解控制">
+    <div class="exp-head">
+      <span class="exp-kicker">爆炸分解 <i>EXPLODED VIEW</i></span>
+      <button class="exp-close" id="exp-close" type="button" aria-label="退出爆炸分解"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="exp-stages" id="exp-stages" role="tablist" aria-label="分解层级">
+      <button type="button" data-estage="1"><b>按层</b><small>台基 · 五明层 · 塔刹</small></button>
+      <button type="button" data-estage="2"><b>按构件</b><small>柱网 · 墙体 · 斗拱 · 屋面 · 室内</small></button>
+      <button type="button" data-estage="3"><b>至基础件</b><small>瓦 · 椽飞 · 拱昂 · 斗 · 像 · 相轮</small></button>
+    </div>
+    <div class="exp-progress">
+      <span>组合</span>
+      <input type="range" id="exp-range" min="0" max="100" step="1" value="0" aria-label="分解进度">
+      <span>分解</span>
+      <button class="exp-toggle is-out" id="exp-toggle" type="button">组合还原</button>
+    </div>
+  </aside>
+
+  <!-- 第一人称 HUD -->
+  <div class="fp-hud" id="fp-hud">
+    <div class="fp-loc">
+      <div class="compass"><div class="compass-needle"></div><div class="compass-track" id="compass-track"></div></div>
+      <div class="fp-location" id="fp-location">佛宫寺院 · 前庭</div>
+      <small class="fp-sub" id="fp-sub"></small>
+    </div>
+    <div class="fp-floors" id="fp-floors" role="toolbar" aria-label="登临楼层">
+      <span class="ff-kicker">登临</span>
+      <button type="button" data-floor="0">前庭</button>
+      <button type="button" data-floor="1">一层</button>
+      <button type="button" data-floor="2">二层</button>
+      <button type="button" data-floor="3">三层</button>
+      <button type="button" data-floor="4">四层</button>
+      <button type="button" data-floor="5">五层</button>
+      <span class="ff-sep"></span>
+      <button type="button" class="fp-balcony" id="fp-balcony">出平座 · 俯瞰</button>
+      <span class="ff-sep"></span>
+      <button type="button" class="fp-tour" id="fp-tour">自动游览</button>
+    </div>
+    <div class="fp-crosshair" aria-hidden="true"><i></i><i></i><b></b></div>
+    <div class="fp-help">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+      <span><kbd>鼠标</kbd> 环视</span>
+      <span><kbd>1</kbd>–<kbd>5</kbd> 登临各层</span>
+      <span><kbd>B</kbd> 平座俯瞰</span>
+      <span><kbd>Shift</kbd> 疾行</span>
+      <span><kbd>T</kbd> 自动游览</span>
+      <span><kbd>Esc</kbd> 释放鼠标</span>
+    </div>
+    <div class="fp-note">可登临一至五层 · 各层平座可俯瞰 · 二层以上造像为示意</div>
+    <button class="fp-exit" id="fp-exit" type="button"><svg class="ic"><use href="#i-close"/></svg>退出漫游</button>
+    <div class="fp-joystick" id="fp-joystick" aria-label="虚拟摇杆"><div class="fp-joy-knob" id="fp-joystick-knob"></div></div>
+    <!-- 自动引导游览：站点解说与进度 -->
+    <div class="tour-panel" id="tour-panel" aria-live="polite">
+      <div class="tour-head">
+        <span class="tour-kicker">自动引导游览 · 一层至顶层</span>
+        <span class="tour-count" id="tour-count">1 / 12</span>
+      </div>
+      <div class="tour-title" id="tour-title">前庭 · 入塔</div>
+      <p class="tour-text" id="tour-text"></p>
+      <div class="tour-bar"><i id="tour-bar"></i></div>
+      <div class="tour-actions">
+        <button type="button" id="tour-prev">上一站</button>
+        <button type="button" id="tour-pause" class="primary">暂停</button>
+        <button type="button" id="tour-next">下一站</button>
+        <button type="button" id="tour-exit">退出游览</button>
+      </div>
+    </div>
+    <div class="tour-fade" id="tour-fade" aria-hidden="true"></div>
+    <div class="fp-pause" id="fp-pause">
+      <div class="fp-pause-card">
+        <div class="fp-pause-kicker">第一视角漫游</div>
+        <h3>漫游暂歇</h3>
+        <p>点击“继续漫游”重新锁定鼠标环视；或退回鸟瞰，继续飞览木塔全貌。</p>
+        <div class="fp-pause-actions">
+          <button class="btn btn-primary" id="fp-resume" type="button">继续漫游</button>
+          <button class="btn btn-ghost" id="fp-back" type="button">返回鸟瞰</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 编辑区长文 ===================== -->
+<main id="main">
+
+  <!-- 01 千年一塔 -->
+  <section class="section intro" id="section-intro">
+    <div class="wrap">
+      <div class="intro-top">
+        <div class="reveal">
+          <div class="kicker"><span>01</span>千年一塔</div>
+          <h2 class="section-title">一座塔，站着写了<br>一千年的木构史。</h2>
+        </div>
+        <div class="intro-copy reveal" style="--d:.12s">
+          <p class="lead">山西应县，佛宫寺中轴线上，释迦塔已伫立九百七十个春秋。它建于辽清宁二年（1056），通高 67.31 米（复原设计口径），底层直径 30.27 米，是现存最古老、最高大的纯木结构楼阁式建筑。</p>
+          <p>全塔不用一颗铁钉。上万立方米的华北落叶松与榆木，以榫卯相互咬合；五十四种斗拱层层出跳，把六重屋檐托举向天。1961 年，它被列为首批全国重点文物保护单位；2016 年，吉尼斯世界纪录认证其为“世界上最高的木塔”。</p>
+          <blockquote class="pull-quote">
+            <p>“浮图之丽，甲于宇内。”</p>
+            <cite>—— 古籍对释迦塔的誉称，据应县人民政府《木塔简介》</cite>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="stat-grid reveal">
+        <div class="stat-card">
+          <span class="sc-idx">01</span>
+          <div class="sc-num"><b data-count="67.31" data-decimals="2">67.31</b><em>m</em></div>
+          <div class="sc-label">通高 · 复原设计口径</div>
+          <p>2011 年 4 月实测现状通高 65.838 m，差额主要来自塔身压缩。</p>
+        </div>
+        <div class="stat-card">
+          <span class="sc-idx">02</span>
+          <div class="sc-num"><b data-count="30.27" data-decimals="2">30.27</b><em>m</em></div>
+          <div class="sc-label">底层直径 · 含副阶</div>
+          <p>八角形平面，副阶每面面阔 12.53 m，首层主体每面 9.83 m。</p>
+        </div>
+        <div class="stat-card">
+          <span class="sc-idx">03</span>
+          <div class="sc-num"><b data-count="7430.377" data-decimals="3">7,430.377</b><em>t</em></div>
+          <div class="sc-label">木料总重 · 不含塔基</div>
+          <p>约一万立方米木料、十万余件构件；主材为华北落叶松，斗拱用榆木。</p>
+        </div>
+        <div class="stat-card">
+          <span class="sc-idx">04</span>
+          <div class="sc-num"><b data-count="1056" data-plain="1">1056</b><em>年</em></div>
+          <div class="sc-label">辽清宁二年 · 始建</div>
+          <p>主体构件经多次碳十四测年，年代指向辽代；历代屡有修葺。</p>
+        </div>
+      </div>
+      <p class="source-line reveal">数据来源：应县人民政府《木塔简介》；山西省政协《应县木塔的数字探秘》；中国文化遗产研究院（2011 年实测）。</p>
+    </div>
+  </section>
+
+  <!-- 02 明五暗四 -->
+  <section class="section structure" id="section-structure">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker"><span>02</span>明五暗四</div>
+        <h2 class="section-title">外观五层六檐，<br>内部九层叠套。</h2>
+        <p class="lead">从外面看，它是五层六檐；走进去数，它是九层叠套。五个礼佛的明层与四个装满斜撑的暗层上下相间——这是应县木塔“明五暗四”的秘密，也是它挺立近千年的结构答案。</p>
+      </div>
+
+      <div class="structure-grid">
+        <div class="tower-card reveal">
+          <div class="tower-card-head">
+            <span>九层结构示意</span>
+            <small>点击任意层位查看</small>
+          </div>
+          <div class="tower-stack" id="tower-stack" role="list">
+            <button class="lv finial" data-layer="finial" role="listitem" style="--w:30%"><b>塔刹</b><small>11.77 m</small></button>
+            <button class="lv ming" data-layer="f5" role="listitem" style="--w:46%"><b>五层明层</b><small>面阔 8.02 m</small></button>
+            <button class="lv an" data-layer="a4" role="listitem" style="--w:50%"><b>暗层四 · 五层平座</b></button>
+            <button class="lv ming" data-layer="f4" role="listitem" style="--w:55%"><b>四层明层</b><small>面阔 8.47 m</small></button>
+            <button class="lv an" data-layer="a3" role="listitem" style="--w:59%"><b>暗层三 · 四层平座</b></button>
+            <button class="lv ming" data-layer="f3" role="listitem" style="--w:64%"><b>三层明层</b><small>面阔 8.94 m</small></button>
+            <button class="lv an" data-layer="a2" role="listitem" style="--w:68%"><b>暗层二 · 三层平座</b></button>
+            <button class="lv ming" data-layer="f2" role="listitem" style="--w:73%"><b>二层明层</b><small>面阔 9.31 m</small></button>
+            <button class="lv an" data-layer="a1" role="listitem" style="--w:77%"><b>暗层一 · 二层平座</b></button>
+            <button class="lv ming" data-layer="f1" role="listitem" style="--w:86%"><b>一层明层</b><small>面阔 9.83 m · 副阶 12.53 m</small></button>
+            <button class="lv base" data-layer="base" role="listitem" style="--w:100%"><b>台基</b><small>下层方台 40 m · 上层八角 35.47 m</small></button>
+          </div>
+          <div class="tower-legend"><span><i class="lg-ming"></i>明层 · 礼佛 · 柔性层</span><span><i class="lg-an"></i>暗层 · 斜撑 · 刚性层</span></div>
+        </div>
+
+        <div class="layer-detail reveal" id="layer-detail" style="--d:.12s">
+          <div class="ld-kind">明层 · 二层</div>
+          <h3 class="ld-name">二层明层 · 结构最薄弱处</h3>
+          <div class="ld-meta">层高 8.84 m｜每面面阔 9.31 m</div>
+          <p class="ld-desc">二层内槽方形坛座上塑一佛二菩萨与两尊胁侍菩萨。它也是全塔倾斜最严重的部位。</p>
+          <div class="ld-tags"></div>
+          <div class="ld-foot">
+            <span class="ld-foot-mark">刚柔分层</span>
+            <p>明层拥有开敞的梁柱空间，是结构上的柔性层；其上满布斜撑的平座暗层是刚性层。刚柔相间，让木塔在风中缓冲、在地震中隔震。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fact-cards">
+        <article class="fact-card reveal">
+          <div class="fc-no">A</div>
+          <h3>刚柔分层</h3>
+          <p>明层的短粗木柱在自重与上部荷载下具有自复位能力；暗层内斜撑交错成网，如“铁箍”把塔身箍成整体。二者相间叠置，构成中国古代楼阁式木构的抗震智慧。</p>
+        </article>
+        <article class="fact-card reveal" style="--d:.1s">
+          <div class="fc-no">B</div>
+          <h3>叉柱造 · 逐层收分</h3>
+          <p>上层檐柱柱脚开叉，叉入下层平座斗拱，每层向内收进约半柱径。八角平面由底层的 12.53 m 面阔逐层收至五层的 8.02 m，轮廓稳重而挺拔。</p>
+        </article>
+        <article class="fact-card reveal" style="--d:.2s">
+          <div class="fc-no">C</div>
+          <h3>内外槽套叠</h3>
+          <p>除底层增设副阶柱外，各层均由外槽 24 柱与内槽 8 柱组成内外两圈柱网（每层 32 根，全塔木柱 312 根），以斗拱与梁枋相连；暗层斜撑把它们紧紧拉结成整体。</p>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal">
+        <div class="table-head"><h3>层高与平面尺度</h3><span>单位：米（m）</span></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>层位</th><th>层高</th><th>每面面阔</th><th>结构要点</th></tr></thead>
+            <tbody>
+              <tr><td><b>台基</b></td><td>4.40<small>（实测 3.76）</small></td><td>—</td><td>下层方台边长约 40 m；上层八角对边直径约 35.47 m；角兽 17 块</td></tr>
+              <tr><td><b>首层</b></td><td>14.65</td><td>9.83 <small>副阶 12.53</small></td><td>三圈柱网、副阶重檐；释迦佛高约 11 m；七铺作双杪双下昂</td></tr>
+              <tr><td><b>二层</b></td><td>8.84</td><td>9.31</td><td>一佛二菩萨；内槽方形坛座；全塔倾斜最严重处</td></tr>
+              <tr><td><b>三层</b></td><td>8.85</td><td>8.94</td><td>四方佛、八角坛座；南檐悬金代“释迦塔”原匾</td></tr>
+              <tr><td><b>四层</b></td><td>7.83</td><td>8.47</td><td>释迦、阿难、迦叶、文殊、普贤；辽代原塑</td></tr>
+              <tr><td><b>五层</b></td><td>10.01<sup>*</sup></td><td>8.02</td><td>毗卢遮那佛与八大菩萨；八角攒尖顶</td></tr>
+              <tr><td><b>塔刹</b></td><td>11.77</td><td>—</td><td>砖砌仰莲刹座 + 铁质覆钵、五重相轮、圆光、仰月、宝盖、宝珠</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">层高与平面构图据王南整理（基座 4.40、首层 14.65、二层 8.84、三层 8.85、四层 7.83、五层 10.01、塔刹 11.77 m）；各层每面面阔取陈明达实测值。<sup>*</sup>五层一栏模型另加 0.96 m 顶部举折校正（合计 10.97 m），使垂直累计与 67.31 m 通高对齐。暗层不单列层高，其厚度为示意。另：若按 2011 年实测通高 65.838 m，则需整体压缩约 1.47 m，本页模型不混用两套高度。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 斗拱博物馆 -->
+  <section class="section dougong" id="section-dougong">
+    <div class="dougong-bg"></div>
+    <div class="wrap">
+      <div class="dougong-grid">
+        <div class="dougong-copy">
+          <div class="kicker gold reveal"><span>03</span>斗拱博物馆</div>
+          <h2 class="section-title reveal">五十四种斗拱，<br>把屋檐托成云朵。</h2>
+          <p class="lead reveal" style="--d:.08s">“远看擎天柱，近似百尺莲。”全塔斗拱现存 54 种，集中国古建筑斗拱之大成。柱头、补间、转角之处，华拱与下昂层层出跳，斜拱如花瓣绽开——它们既替立柱分担荷载，又缓冲风与地震的横向力量。</p>
+
+          <div class="dg-stats reveal">
+            <div class="dg-stat"><b data-count="54">54</b><small>种 · 斗拱形制</small></div>
+            <div class="dg-stat"><b data-count="416">416</b><small>朵 · 铺作实例</small></div>
+            <div class="dg-stat"><b data-count="312">312</b><small>根 · 木柱全塔</small></div>
+            <div class="dg-stat"><b data-count="0">0</b><small>颗 · 铁钉</small></div>
+          </div>
+
+          <div class="dg-bars reveal">
+            <div class="dg-bar"><div class="dg-bar-head"><span>柱头铺作</span><small>10 种 · 160 朵</small></div><div class="dg-bar-track"><i style="--w:38.5%"></i></div></div>
+            <div class="dg-bar"><div class="dg-bar-head"><span>补间铺作</span><small>29 种 · 136 朵</small></div><div class="dg-bar-track"><i style="--w:32.7%"></i></div></div>
+            <div class="dg-bar"><div class="dg-bar-head"><span>转角铺作</span><small>15 种 · 120 朵</small></div><div class="dg-bar-track"><i style="--w:28.8%"></i></div></div>
+          </div>
+
+          <p class="dg-text reveal">出跳数由下而上递减：一层外檐为全塔等级最高的<b>双杪双下昂七铺作</b>，二、三层依次递减，五层平座仅<b>两跳五铺作</b>。补间铺作中的斜华拱与立面成 60° 或 45° 夹角：二层补间因两柱间空间有限，只用两缝 60° 斜华拱；三层补间则在正心第二跳出 45° 斜华拱。柱间窄处只置柱头铺作，宽处才增设补间。</p>
+
+          <div class="dg-actions reveal">
+            <button class="btn btn-gold" type="button" data-goto-view="brackets"><svg class="ic"><use href="#i-bracket"/></svg>到模型里看斗拱细部</button>
+          </div>
+          <p class="dg-note">口径说明：斗拱种类以陈明达《应县木塔》统计的 54 种、416 朵为准（柱头 10 种 160 朵、补间 29 种 136 朵、转角 15 种 120 朵）。应县人民政府《木塔简介》另作“59 种”，本页从 54 种口径并保留差异。模型按 416 组代表性铺作实例布设，非逐朵测绘复刻。</p>
+        </div>
+
+        <figure class="dg-photo reveal" style="--d:.16s">
+          <div class="dg-photo-frame">
+            <img src="./assets/photos/dougong-closeup.jpg" alt="应县木塔转角铺作、平座勾栏与瓦当实景特写" loading="lazy">
+            <span class="photo-tag">实景细节</span>
+          </div>
+          <figcaption><b>转角铺作 · 平座勾栏 · 瓦当</b><span>木构层层出跳，角梁之上风铃悬垂；檐口一排瓦当在斜阳里泛出暖白。实景照片取自公开网络（携程社区游记配图），仅作对照。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 倾斜与守护 -->
+  <section class="section guardian" id="section-guardian">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker"><span>04</span>倾斜与守护</div>
+        <h2 class="section-title">它并非屹立不动，<br>只是被小心翼翼地托住。</h2>
+        <p class="lead">木塔并非纹丝不动。1926 年军阀混战的炮击、1930 年代拆除暗层夹泥墙与斜撑，让二层成为全塔最薄弱的环节；此后近百年，倾斜在自重作用下缓慢累积。今天的保护，不是推倒重来，而是监测、研究与对症加固，为它争取时间。</p>
+      </div>
+
+      <div class="guardian-grid">
+        <div class="timeline reveal">
+          <div class="tl-item"><span class="tl-year">1056</span><div><b>辽清宁二年 · 始建</b><p>主体构件经碳十四测年指向辽代，是现存最古老、最高大的纯木楼阁式塔。</p></div></div>
+          <div class="tl-item"><span class="tl-year">1194</span><div><b>金明昌五年 · “释迦塔”匾</b><p>王瓛题写三字匾额，是木塔现存最古老的“身份牌”，匾侧 236 字题记记述修葺。</p></div></div>
+          <div class="tl-item"><span class="tl-year">1423 / 1518</span><div><b>明成祖、明武宗御题</b><p>“峻极神工”悬于五层南檐，“天下奇观”悬于四层南檐，至今仍在。</p></div></div>
+          <div class="tl-item"><span class="tl-year">1926</span><div><b>炮火中的损伤</b><p>冯玉祥与阎锡山部交战，塔身中弹 200 余发，成为日后倾斜的初始诱因之一。</p></div></div>
+          <div class="tl-item"><span class="tl-year">1933</span><div><b>营造学社首次科学测绘</b><p>梁思成、刘敦桢、莫宗江完成首次科学测绘，留下今天比对木塔变形的基准档案。</p></div></div>
+          <div class="tl-item"><span class="tl-year">1961</span><div><b>首批全国重点文物保护单位</b><p>同年之后，木塔又先后于 1966 年、1974 年在塑像中发现辽代刻经、写经与佛牙舍利等珍贵文物。</p></div></div>
+          <div class="tl-item"><span class="tl-year">2011</span><div><b>实测 65.838 m · 仅开放一层</b><p>中国文化遗产研究院 4 月实测通高；出于保护需要，登塔参观收缩至仅开放一层，延续至今。</p></div></div>
+          <div class="tl-item"><span class="tl-year">2014</span><div><b>局部加固方案获批</b><p>国家文物局原则同意“严重倾斜部位及严重残损构件加固方案”，不改变整体结构，以减缓倾斜发展。</p></div></div>
+          <div class="tl-item"><span class="tl-year">2024.11</span><div><b>保护协调机制建立</b><p>国家文物局与山西省人民政府建立应县木塔保护工作协调机制，成立领导小组与专家委员会。</p></div></div>
+          <div class="tl-item"><span class="tl-year">2025.12</span><div><b>应县木塔研究院挂牌</b><p>保护工作领导小组第二次会议审议通过办公室工作细则与项目实施规则，部署全面测绘、系统监测。</p></div></div>
+          <div class="tl-item"><span class="tl-year">2026.9</span><div><b>领导小组第三次会议</b><p>据新京报报道，会议要求加快推进全面测绘、系统监测、备工备料与局部加固工程保障，有序推进整体保护修缮。</p></div></div>
+        </div>
+
+        <div class="guardian-side">
+          <div class="g-stats">
+            <div class="g-stat reveal"><b>65.838<em>m</em></b><span>2011 年 4 月实测通高<small>自正南地面至塔刹顶；设计复原高 67.31 m</small></span></div>
+            <div class="g-stat reveal" style="--d:.06s"><b>65<em>cm</em></b><span>塔身整体向东北倾斜<small>2004 年报告；塔身累计压缩 88 cm</small></span></div>
+            <div class="g-stat reveal" style="--d:.12s"><b>576.4<em>mm</em></b><span>23 号柱柱头相对柱脚偏移<small>2020 年 8 月；二层明层最大倾角达 11.3°</small></span></div>
+            <div class="g-stat reveal" style="--d:.18s"><b>2–3<em>mm/年</em></b><span>二层倾斜速率<small>近年持续稳定发展，监测期内未出现突变</small></span></div>
+          </div>
+          <div class="principle-card reveal">
+            <div class="pc-mark">护</div>
+            <h3>现状保护 · 监测与研究先行</h3>
+            <p>现阶段以“减缓或遏止倾斜发展”为目标，实施现状抢险加固；2011 年至今仅开放一层，二层及以上禁止登临。2024 年 11 月以来，保护工作进入有组织、有机制的推进阶段；截至 2026 年 12 月，未见官方发布“整体落架大修”计划，各项全面测绘、系统监测与局部加固研究仍在持续推进。</p>
+            <div class="pc-tags"><span>中国文化遗产研究院</span><span>应县木塔研究院</span><span>2026 · 全面测绘推进中</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 实景图集 -->
+  <section class="section gallery" id="section-gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker"><span>05</span>实景图集</div>
+        <h2 class="section-title">先看真实的塔，<br>再走进模型里的塔。</h2>
+        <p class="lead">下列 27 幅实景照片分「外观 9 / 细部 7 / 塔内 9 / 周边 2」四类，另附 2 段参考纪录影像（点击可在线播放，并保留原始链接）：从西、东立面的匾额与红漆格扇、二至五层平座勾栏，到檐口瓦当、转角铺作，再到一层坐像、二层至五层佛坛造像、暗层梁架与县城航拍——模型的比例、层檐、色彩、匾额位置与周边环境，均调到与这些实拍相同机位逐一对照、反复修正。照片与影像取自公开网络，版权归原作者及发布平台所有，此处仅作实景对照并标注来源。</p>
+      </div>
+      <div class="gal-filters reveal" id="gal-filters" role="tablist" aria-label="实景图分类">
+        <button type="button" data-cat="all" class="active">全部 <em>29</em></button>
+        <button type="button" data-cat="exterior">外观 <em>9</em></button>
+        <button type="button" data-cat="detail">细部 <em>7</em></button>
+        <button type="button" data-cat="interior">塔内 <em>9</em></button>
+        <button type="button" data-cat="context">周边 <em>2</em></button>
+        <button type="button" data-cat="video">影像 <em>2</em></button>
+      </div>
+      <div class="gallery-grid reveal" id="gallery-grid">
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/sunset-front.jpg" data-title="夕照中的南立面：五层六檐与八角攒尖顶" data-credit="实景照片 · 去哪儿网旅行者实拍（仅作对照）">
+          <img src="./assets/photos/sunset-front.jpg" alt="夕照中的应县木塔南立面" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>夕照南立面</b><small>五层六檐 · 八角攒尖顶</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/day-front.jpg" data-title="白昼远眺：斗拱、格扇与六重屋檐的韵律" data-credit="实景照片 · 百度百科“佛宫寺释迦塔”词条配图（仅作对照）">
+          <img src="./assets/photos/day-front.jpg" alt="白昼中的应县木塔全景" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>白昼全景</b><small>六重屋檐的层层收分</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/night.jpg" data-title="夜景：暗蓝天幕下的层檐、平座与塔刹轮廓" data-credit="实景照片 · 朔州新闻网配图（仅作对照）">
+          <img src="./assets/photos/night.jpg" alt="夜色中的应县木塔" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>夜阑灯影</b><small>明暗相间的层檐与塔刹</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/west-facade.jpg" data-title="西立面近景（旧影）：二层“香雲普注”、三层“花宮仙梵”匾，红漆木构、格扇窗与平座勾栏——模型按此机位对照修正" data-credit="实景照片 · 人间福报文章配图（取自微信“丝路遗产”）（仅作对照）">
+          <img src="./assets/photos/west-facade.jpg" alt="应县木塔西立面二三层旧影" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>西立面 · 二三层</b><small>香雲普注 · 花宮仙梵 · 红木格扇</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/eave-corner.jpg" data-title="晴空下的翼角：筒瓦垄、瓦当、仙人走兽与起翘曲线" data-credit="实景照片 · 美篇文章配图（仅作对照）">
+          <img src="./assets/photos/eave-corner.jpg" alt="应县木塔翼角" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>翼角起翘</b><small>筒瓦、瓦当与脊兽</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/upper-corner.jpg" data-title="东南侧近观二至五层：红漆格扇、平座勾栏、斗拱与“天宫高耸”“释迦塔”匾" data-credit="实景照片 · 澎湃新闻·湃客文章配图（仅作对照）">
+          <img src="./assets/photos/upper-corner.jpg" alt="应县木塔二至五层近景" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>东南侧仰观</b><small>飞檐 · 平座 · 层叠斗拱</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/upper-below.jpg" data-title="西南低机位仰望：香雲普注、花宮仙梵、释迦塔等匾与层层斗拱" data-credit="实景照片 · 美篇文章配图（仅作对照）">
+          <img src="./assets/photos/upper-below.jpg" alt="应县木塔西南仰望" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>西南仰望</b><small>二至五层檐与匾额</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/east-facade.jpg" data-title="东立面仰视：慈光遠照、天華雲錦、萬象逢春匾与斗拱" data-credit="实景照片 · 古建家园文章配图（仅作对照）">
+          <img src="./assets/photos/east-facade.jpg" alt="应县木塔东立面仰视" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>东立面仰视</b><small>慈光远照 · 天华云锦 · 万象逢春</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="exterior" data-full="./assets/photos/historic-pond.jpg" data-title="历史彩色影像：木塔与佛宫寺院、水中倒影" data-credit="实景照片 · 人间福报文章配图（新华社）（仅作对照）">
+          <img src="./assets/photos/historic-pond.jpg" alt="应县木塔历史彩色影像" loading="lazy">
+          <span class="gi-cat">外观</span>
+          <span class="gi-info"><b>历史影像</b><small>木塔、寺院与水中倒影</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/eave-tiles.jpg" data-title="檐口近景：圆形瓦当浮雕、如意形滴水，其下为飞椽与檐椽" data-credit="实景照片 · 携程社区游记配图（仅作对照）">
+          <img src="./assets/photos/eave-tiles.jpg" alt="应县木塔檐口瓦当与椽飞" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>檐口细部</b><small>瓦当浮雕 · 如意滴水 · 飞椽</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/roof-plan.jpg" data-title="正上方俯拍：八角攒尖顶的筒瓦垄、八条垂脊与中心铁刹" data-credit="实景照片 · 百家号文章配图（仅作对照）">
+          <img src="./assets/photos/roof-plan.jpg" alt="应县木塔攒尖顶俯拍" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>俯看攒尖顶</b><small>八角攒尖 · 八条垂脊</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/corner-brackets.jpg" data-title="檐下仰视转角铺作：斜拱、下昂层层出跳，上承翼角椽飞" data-credit="实景照片 · 腾讯新闻文章配图（仅作对照）">
+          <img src="./assets/photos/corner-brackets.jpg" alt="应县木塔转角铺作仰视" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>转角铺作仰视</b><small>45° 斜拱 · 下昂 · 角柱</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/bracket-front.jpg" data-title="外檐柱头铺作：双杪双下昂七铺作，拱眼壁保留彩画" data-credit="实景照片 · 网易号文章配图（仅作对照）">
+          <img src="./assets/photos/bracket-front.jpg" alt="应县木塔柱头铺作与拱眼壁" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>柱头铺作与拱眼壁</b><small>双杪双下昂 · 彩画拱眼壁</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/balcony-railing.jpg" data-title="平座勾栏近景：寻杖、蜀柱小斗与彩画华板，背后为槅扇与檐下斗拱" data-credit="实景照片 · 携程社区游记配图（仅作对照）">
+          <img src="./assets/photos/balcony-railing.jpg" alt="应县木塔平座勾栏彩画" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>平座勾栏</b><small>寻杖 · 蜀柱小斗 · 华板彩画</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/dougong-closeup.jpg" data-title="转角铺作与平座勾栏：木构层层出跳的细部" data-credit="实景照片 · 携程社区游记配图（仅作对照）">
+          <img src="./assets/photos/dougong-closeup.jpg" alt="应县木塔转角斗拱近景" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>转角铺作</b><small>斗拱 · 勾栏 · 瓦当</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="detail" data-full="./assets/photos/dougong-shadow.jpg" data-title="檐下斜阳：斜拱与木构的光影层次" data-credit="实景照片 · 网易号文章配图（仅作对照）">
+          <img src="./assets/photos/dougong-shadow.jpg" alt="应县木塔檐下斗拱光影" loading="lazy">
+          <span class="gi-cat">细部</span>
+          <span class="gi-info"><b>檐下光影</b><small>斜拱与木构的层次</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/buddha.jpg" data-title="一层佛殿主尊：贴金斑驳的胸腹、朱红通肩袈裟，右上可见斗八藻井" data-credit="实景照片 · 公开网络文章配图（仅作对照）">
+          <img src="./assets/photos/buddha.jpg" alt="应县木塔一层释迦牟尼坐像" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>一层释迦牟尼坐像</b><small>贴金斑驳 · 朱红袈裟 · 施无畏印</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/1f-buddha-door.jpg" data-title="一层佛殿门内：释迦牟尼坐像、莲座、门道两侧壁画与鱼鳞纹斗八藻井" data-credit="实景照片 · 人间福报文章配图（取自微信“丝路遗产”）（仅作对照）">
+          <img src="./assets/photos/1f-buddha-door.jpg" alt="应县木塔一层佛殿门内" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>一层佛殿 · 门内</b><small>释迦佛 · 门道壁画 · 藻井</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/caisson.jpg" data-title="一层佛殿斗八藻井：层层斗拱出挑，中心为双龙与天宫楼阁彩画" data-credit="实景照片 · 携程社区游记配图（仅作对照）">
+          <img src="./assets/photos/caisson.jpg" alt="应县木塔一层斗八藻井" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>斗八藻井</b><small>天宫楼阁与双龙彩画</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/2f-hall.jpg" data-title="二层明层内景：粗大木柱、梁架与透光的格扇窗（2011 年摄）" data-credit="实景照片 · 人间福报文章配图（取自微信“丝路遗产”）（仅作对照）">
+          <img src="./assets/photos/2f-hall.jpg" alt="应县木塔二层内景梁柱格扇窗" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>二层内景</b><small>梁柱 · 叉柱 · 格扇窗</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/2f-manjusri.jpg" data-title="二层文殊菩萨与胁侍：宝冠、袒胸披帛，莲座下伏青狮" data-credit="实景照片 · 抖音号文章配图（仅作对照）">
+          <img src="./assets/photos/2f-manjusri.jpg" alt="应县木塔二层文殊菩萨" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>二层文殊菩萨</b><small>青狮伏于莲座之下</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/2f-attendant.jpg" data-title="二层胁侍菩萨立像：束发高冠、体态丰腴" data-credit="实景照片 · 抖音号文章配图（仅作对照）">
+          <img src="./assets/photos/2f-attendant.jpg" alt="应县木塔二层胁侍菩萨" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>二层胁侍菩萨</b><small>立像 · 束发高冠</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/hidden-storey.jpg" data-title="平座暗层内部：木梁、彩画槅板与斜撑交错的刚性层" data-credit="实景照片 · 携程社区游记配图（仅作对照）">
+          <img src="./assets/photos/hidden-storey.jpg" alt="应县木塔暗层梁架" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>平座暗层梁架</b><small>斜撑 · 叉柱 · 彩画槅板</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/4f-hall.jpg" data-title="四层内景：释迦、文殊、普贤与二弟子，上覆斗八藻井" data-credit="实景照片 · 美篇文章配图（仅作对照）">
+          <img src="./assets/photos/4f-hall.jpg" alt="应县木塔四层佛坛" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>四层佛坛</b><small>释迦 · 文殊普贤 · 二弟子</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="interior" data-full="./assets/photos/5f-hall.jpg" data-title="五层内景：毗卢遮那佛居中，八大菩萨环坐，四周格扇窗" data-credit="实景照片 · 澎湃新闻·湃客文章配图（仅作对照）">
+          <img src="./assets/photos/5f-hall.jpg" alt="应县木塔五层毗卢遮那佛与八大菩萨" loading="lazy">
+          <span class="gi-cat">塔内</span>
+          <span class="gi-info"><b>五层内景</b><small>毗卢遮那佛与八大菩萨</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="context" data-full="./assets/photos/aerial-temple.jpg" data-title="航拍：佛宫寺院居于县城之中，四周为成片灰瓦民居与平畴" data-credit="实景照片 · 搜狐文章配图（仅作对照）">
+          <img src="./assets/photos/aerial-temple.jpg" alt="应县木塔与县城航拍" loading="lazy">
+          <span class="gi-cat">周边</span>
+          <span class="gi-info"><b>木塔与应县县城</b><small>航拍：寺院、广场与灰瓦民居</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <button class="gallery-item" type="button" data-cat="context" data-full="./assets/photos/town-aerial.jpg" data-title="航拍佛宫寺院：木塔居中，殿宇、钟鼓楼与前庭广场的关系" data-credit="实景照片 · 搜狐文章配图（仅作对照）">
+          <img src="./assets/photos/town-aerial.jpg" alt="佛宫寺院航拍全景" loading="lazy">
+          <span class="gi-cat">周边</span>
+          <span class="gi-info"><b>佛宫寺院全景</b><small>塔 · 殿 · 钟鼓楼 · 前庭</small></span>
+          <span class="gi-zoom">放大观看</span>
+        </button>
+        <!-- 参考纪录影像（本地影片 + 原始 YouTube 链接） -->
+        <button class="gallery-item is-video" type="button" data-cat="video"
+          data-video="./ref/《航拍中国》第三季 第六集：千年不倒的应县木塔蕴藏着工匠的智慧 CCTV纪录.mp4"
+          data-poster="./assets/photos/video-aerial.jpg" data-full="./assets/photos/video-aerial.jpg"
+          data-title="纪录影像 ·《航拍中国》第三季 第六集：千年不倒的应县木塔蕴藏着工匠的智慧"
+          data-credit="参考影像 · CCTV 纪录（中央广播电视总台纪录频道）· 本页仅作实景对照，原始链接见灯箱"
+          data-src="https://www.youtube.com/watch?v=TiDfC8bPFLA&amp;t=24s">
+          <img src="./assets/photos/video-aerial.jpg" alt="《航拍中国》第三季中的应县木塔与应县县城航拍" loading="lazy">
+          <span class="gi-cat">影像</span>
+          <span class="gi-play" aria-hidden="true"></span>
+          <span class="gi-info"><b>《航拍中国》· 木塔</b><small>CCTV 纪录 · 航拍中的木塔与县城</small></span>
+          <span class="gi-zoom">播放影像</span>
+        </button>
+        <button class="gallery-item is-video" type="button" data-cat="video"
+          data-video="./ref/跟随梁思成林徽因脚步探寻山西应县木塔，领略“木结构史诗”之美.mp4"
+          data-poster="./assets/photos/video-tsinghua.jpg" data-full="./assets/photos/video-tsinghua.jpg"
+          data-title="纪录影像 · 跟随梁思成林徽因脚步，探寻山西应县木塔的“木结构史诗”之美"
+          data-credit="参考影像 · 人文清华（清华大学）· 本页仅作实景对照，原始链接见灯箱"
+          data-src="https://www.youtube.com/watch?v=V-MuwK1o810">
+          <img src="./assets/photos/video-tsinghua.jpg" alt="人文清华镜头下的应县木塔与佛宫寺院" loading="lazy">
+          <span class="gi-cat">影像</span>
+          <span class="gi-play" aria-hidden="true"></span>
+          <span class="gi-info"><b>人文清华 · 木塔</b><small>跟随梁思成林徽因脚步 · 木结构史诗</small></span>
+          <span class="gi-zoom">播放影像</span>
+        </button>
+      </div>
+      <p class="source-line reveal">照片与影像来源说明：上述 27 幅实景照片均检索自公开网络（检索日期 2026 年 12 月；含人间福报、澎湃新闻、美篇、古建家园、抖音等公开文章配图），版权归原作者与发布平台所有；2 段参考影像分别为 CCTV 纪录《航拍中国》第三季（第六集·山西）与人文清华《跟随梁思成林徽因脚步探寻山西应县木塔》（来源：YouTube，链接见灯箱），模型中的垂脊起翘、龙首套兽、四棱风铃、瓦当滴水与拱眼壁彩画即据此逐帧对照完善。页面内仅作学习、对照与来源标注，如需商用请替换为已获授权的图片与影像。对照要点：二至五层外墙与格扇为朱漆红木、次间窗下为红漆槛墙；四正面中央一间为敞开门洞，可通平座回廊；平座勾栏以寻杖、盆唇、地栿、蜀柱小斗与开光华板组成；四面匾额按文献位置布设（南：天宫高耸／释迦塔／天下奇观／峻极神工等；西：香雲普注／花宮仙梵／重新真會／釋迦垂跡；东：慈光遠照／天華雲錦／萬象逢春／玩海；北：中立不倚／靈山未散／拱辰）；二层以上造像为白粉彩塑，模型仅作示意。</p>
+    </div>
+  </section>
+
+  <!-- 06 数据与建模说明 -->
+  <section class="section notes" id="section-notes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker"><span>06</span>数据与建模说明</div>
+        <h2 class="section-title">把“严格按实际”<br>落在每一处尺寸与克制里。</h2>
+        <p class="lead">这是一座用代码“搭”起来的塔：没有现成模型文件，所有构件都在浏览器中按真实尺度程序化生成。我们希望它足够准确，也清楚它止步于哪里。</p>
+      </div>
+
+      <div class="notes-grid">
+        <div class="notes-copy">
+          <div class="note-block reveal">
+            <h3><span>01</span>建模基准</h3>
+            <p>三维模型采用“<b>复原设计态</b>”垂直基准：通高 <b>67.31 m</b>，台基 4.40 m（下层 1.66 + 上层 2.74），首层 14.65 m，二层 8.84 m，三层 8.85 m，四层 7.83 m，五层一栏 10.97 m（实测层高 10.01 m，另加 0.96 m 举折校正以使累计与 67.31 m 对齐），塔刹 11.77 m。各层每面面阔取陈明达实测值：副阶 12.53、一层 9.83、二层 9.31、三层 8.94、四层 8.47、五层 8.02 m；平面按正八角形由面阔换算对边距。</p>
+            <p>2011 年 4 月实测现状通高 <b>65.838 m</b>，与设计态相差 1.47 m，模型不混用两套高度；现状倾斜（向东北约 65 cm）与构件残损未按毫米级施加，倾斜数据在“倾斜与守护”一节单独呈现。</p>
+          </div>
+          <div class="note-block reveal">
+            <h3><span>02</span>程序化与简化</h3>
+            <p>木塔全部几何，以及木纹、瓦面、格扇、壁画、匾额书法、塑像、藻井与彩画贴图，均为浏览器运行时程序化生成（Canvas 2D 与 Three.js 几何体）。为兼顾视觉完整与性能，作如下克制与简化：</p>
+            <ul>
+              <li><b>斗拱与风铃：</b>按 54 种、416 朵的统计总数布设 <b>416 组</b>代表性铺作实例，按层位表现七铺作→六铺作→五铺作、双杪双下昂与 45°/60° 斜拱等重要特征，并非逐朵对应 54 种形制，亦非逐朵测绘坐标；六重檐八角共布设 <b>96 只</b>风铃，对应省政协统计的“木塔风铃 96 个”。立柱以 <b>256 根</b>实例示意（含副阶柱、各层内外槽柱与暗层短柱），历史统计全塔木柱为 312 根，二者不作逐根对应。</li>
+              <li><b>室内与登临：</b>一层佛殿可第一人称进入，含据实拍重塑的释迦牟尼坐像（深蓝螺发与肉髻红宝珠、石绿眉须、白毫、长耳耳环；右手施无畏印、左手置膝与愿印；通体贴金斑驳剥落、朱红袈裟石绿团花宽边、团花裙与裙腰）、莲座、背光、供桌、内壁六幅壁画、南北门洞两侧壁画、回廊与千佛纹斗八藻井。第一视角可经“登临”栏（或数字键 1–5）直达一至五层明层：二至五层设有楼板、平棊天花、内外柱网、中心佛坛与造像示意（白粉彩塑坐像：主尊与胁侍 / 四方佛 / 八大菩萨，示意非逐尊复原）。四正面（南、东、北、西）中央一间为**敞开门洞**，不设外摆扇页，两扇格扇门向殿内敞开 90°，可径直走出平座回廊、绕过八角转角一周凭栏俯瞰（按 B 键可在殿内 / 平座间切换）；勾栏、墙体、门框、内柱与佛坛均有碰撞。二层以上造像与平座外檐均为示意，不代表现状可登临；现实中文物二层及以上自 2011 年起禁止登临。</li>
+              <li><b>塔刹与铁链：</b>据文献“在铁制仰月下有 8 条铁链分别和塔顶各檐角垂脊末端固定”及实拍，八条铁链上端系于仰月之下、下端锚固于攒尖顶八条垂脊（戗脊）末端翘角，按悬链线略垂，两端设吊环 / 锚环。</li>
+              <li><b>爆炸分解：</b>154 个构件“原子”按“层 — 部件 — 基础件”三级组织（台基、五明层、塔刹；柱网、墙体、斗拱、屋面、平座勾栏、暗层、室内、匾额；瓦面、椽飞、瓦当滴水、垂脊、风铃、栌斗 / 拱 / 昂、相轮五重、圆光 / 仰月 / 宝盖 / 宝珠、佛坛 / 佛像 / 背光 / 供桌、藻井、壁画等）。分解仅作叠合关系展示，不改变测绘尺寸。</li>
+              <li><b>自由视角与聚焦：</b>环绕相机解除俯仰与距离限制——可贴近至 0.6 m、退至城外，也可把机位降到构件之下仰视（例如贴着台基仰望二、三层平座）。底部“层位聚焦”条可一键框选台基、任一层或塔刹；双击（或触屏双点）任一构件即可按“层 › 部件 › 基础件”框选聚焦并显示名称，聚焦后仍可绕其任意旋转、贴近与平移；按 Esc 或“解除聚焦”回到全景。剖视、爆炸状态下同样可自由旋转。</li>
+              <li><b>屋面、瓦作与勾栏（对照实拍修正）：</b>屋面不再是平面贴图，而是按筒瓦垄数生成的几何起伏（每面 20–38 垄，与瓦面贴图的筒瓦列一一对应），檐口依次为圆形浮雕瓦当、如意形滴水、方形飞椽与圆檐椽，仰视可见木望板底壳；平座勾栏按实拍重建为寻杖、盆唇、地栿、蜀柱头小斗与角柱宝珠，栏板为三间开光花板（暗红木地、残存石绿 / 米白彩画）；相邻两面的寻杖在角柱处收头，不再交叠穿模。</li>
+              <li><b>二至五层立面、匾额与彩塑（对照西、东、北立面实拍）：</b>上层外墙改为朱漆红木：次间窗下为红漆槛墙、格扇与门窗框为红漆木，格扇窗纸压暗为灰褐旧纸色；四正面中央为敞开门洞（门扇向殿内敞开），斜向四面中央为闭合格扇门。匾额按公开匾额清单补全四面：南面（天宫高耸 / 释迦塔 / 天下奇观 / 峻极神工 / 万古观瞻 / 天柱地轴）、西面（香雲普注 / 花宮仙梵 / 重新真會 / 釋迦垂跡）、东面（慈光遠照 / 天華雲錦 / 萬象逢春 / 玩海）、北面（永鎮金城 / 中立不倚 / 靈山未散 / 拱辰）、东南面（峻極于天 / 壯觀），另在二层平座南面补“正直”小匾；西 / 东 / 北面匾额采用风化浅木底墨书样式，贴近旧影；匾额文字为字体渲染，位置对应公开文献所述层面与朝向。</li>
+              <li><b>写意部分：</b>塑像、壁画、塔刹细部、彩画与角兽为据文献与实拍照片的写意再塑，不是文物原件影像或三维扫描；匾额文字取公认题名，书法为字体渲染，非原匾拓摹。</li>
+              <li><b>周边与树木：</b>院墙、山门、钟鼓楼、大雄宝殿、香炉与松柏为营造氛围的简化配景，不保证逐间对应现状。据航拍对照，寺院之外补建了成片灰瓦双坡顶民居（约千户、留出街巷网格）、远处现代平顶楼群与南向进香道路，以呈现“塔在县城之中”的真实环境；这些屋舍为程序化配景，不逐栋对应应县现存建筑。树木分国槐（阔叶）、侧柏、油松三类，以程序化枝干骨架与 Canvas 叶簇镂空卡片实例生成，落影为树下柔和贴影（不使用透明叶片投影，以控制性能）。</li>
+            </ul>
+            <p class="warn">本页面为独立数字科普与视觉化作品，非文物主管部门发布；模型与数据不可用于测绘、修缮设计或工程决策。</p>
+          </div>
+          <div class="note-block reveal">
+            <h3><span>03</span>数据口径提示</h3>
+            <ul>
+              <li>通高有 67.31 m（复原设计）与 65.838 m（2011 实测）两个常用口径；底层直径 30.27 m 含副阶，一层柱脚直径 23.69 m，五层柱脚直径 19.34 m。</li>
+              <li>斗拱种类以 54 种为主流统计口径；应县人民政府《木塔简介》作“59 种”，本页并列保留，不强行统一。</li>
+              <li>塔刹高度有 11.77 m（王南整理）与“刹座 2.17 m + 铁刹 9.95 m = 11.67 m”（山西省文物局）两种表述，模型取 11.77 m 以对齐 67.31 m 总高。</li>
+              <li>台基高度有 4.40 m（设计，王南）与 3.76 m（实测：下层 1.66 + 上层 2.10）两种口径；模型取 4.40 m，上层厚度相应调整为 2.74 m。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="sources reveal" style="--d:.12s">
+          <div class="src-head"><span>REFERENCE</span><h3>资料出处</h3></div>
+          <ol class="src-list">
+            <li><a href="http://www.yingxian.gov.cn/zjyx/yxmt/201912/t20191220_306071.html" target="_blank" rel="noopener">应县人民政府：《木塔简介》<small>始建年代、通高、底层直径、总重、明五暗四、牌匾</small></a></li>
+            <li><a href="https://wwj.shanxi.gov.cn/wwzy/wwlb/bkydww/qgzdwwbhdw/dypgb/202109/t20210908_1980823.shtml" target="_blank" rel="noopener">山西省文物局：《佛宫寺释迦塔（应县木塔）》<small>第一批国保档案 · 斗拱 54 种、塔刹构成、梁架与造像</small></a></li>
+            <li><a href="https://shanxizx.gov.cn/sjzc/wlsx/art/2021/art_52997c941fb94a45b56e0c5e2e0d8ab8.html" target="_blank" rel="noopener">山西省政协：《应县木塔的数字探秘》<small>重量、木柱、风铃、楼梯、牌匾、构件数量</small></a></li>
+            <li><a href="https://m.thepaper.cn/baijiahao_12643683" target="_blank" rel="noopener">王南：《规矩方圆 浮图万千——中国古代佛塔构图比例探析》<small>层高构成、塔刹比例、首层平面</small></a></li>
+            <li><a href="https://pickbuy.tongji.edu.cn/Baseinfo/Product?ID=13204055" target="_blank" rel="noopener">同济大学：《应县木塔修缮方案研究》<small>台基尺寸、一层三圈柱网与回廊净宽</small></a></li>
+            <li><a href="http://www.cactch.org.cn/webfile/upload/2020/12-21/16-01-480186-1686115651.pdf" target="_blank" rel="noopener">吴育华、永昕群：《应县木塔变形的过去、现在与将来》<small>中国文化遗产研究院 · 2011 实测通高与变形监测</small></a></li>
+            <li><a href="https://paper.people.com.cn/rmrbwap/html/2020-11/28/nw.D110000renmrb_20201128_1-05.htm" target="_blank" rel="noopener">人民日报：《960 岁的应县木塔如何保护》<small>刚柔分层、现状保护原则</small></a></li>
+            <li><a href="http://www.ncha.gov.cn/art/2020/10/19/art_722_163691.html" target="_blank" rel="noopener">国家文物局：《峻极神工，永镇金城》<small>十二年结构监测 · 23 号柱 · 每年 2–3 mm</small></a></li>
+            <li><a href="https://culture.people.com.cn/n/2013/0220/c172318-20540553.html" target="_blank" rel="noopener">人民网文化：《山西应县木塔为何近千年不倒?内部结构可抗震》<small>匾额题写者、悬挂层位与年代</small></a></li>
+            <li><a href="https://culture.sxgov.cn/content/2019-09/09/content_6547812_0.htm" target="_blank" rel="noopener">黄河新闻网：《拆开应县木塔给你看，令人震慑的匠心营造》<small>斗拱铺作形制逐层解析（据陈明达《应县木塔》）</small></a></li>
+            <li><a href="https://wlt.shanxi.gov.cn/xwzx/wlyw/202203/t20220308_5244384.shtml" target="_blank" rel="noopener">山西省文化和旅游厅转载：新华社报道《应县木塔“病重”》<small>2004 年倾斜与压缩数据、残损点、二层柱倾角</small></a></li>
+            <li><a href="http://www.ncha.gov.cn/art/2025/12/22/art_722_200408.html" target="_blank" rel="noopener">国家文物局：应县木塔保护工作领导小组第二次会议召开（2025.12）<small>协调机制、研究院成立、全面测绘与监测部署；2026.9 第三次会议据新京报报道</small></a></li>
+          </ol>
+          <div class="src-foot">检索与核对截至 2026 年 12 月。部分史料存在异说（如始建年代另有北魏、后晋等说法），本页正文取主流认定并保留说明。</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-bg" aria-hidden="true">应县木塔</div>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal">辽</span>
+        <div><b>应县木塔 · 数字造像</b><small>佛宫寺释迦塔三维数字科普页面</small></div>
+      </div>
+      <div class="footer-meta">
+        <p>独立数字科普与视觉化作品 · 非文物主管部门发布</p>
+        <p>模型为程序化写意复原，不用于测绘、修缮或工程决策 · 资料截至 2026 年 12 月</p>
+        <p>Three.js 程序化建模 · 页面设计、文字与模型代码均为本项目原创</p>
+      </div>
+      <button class="footer-top" type="button" data-top aria-label="回到顶部"><svg class="ic"><use href="#i-arrow-up"/></svg><span>回到塔前</span></button>
+    </div>
+  </footer>
+</main>
+
+<!-- ===================== 灯箱 ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实景照片查看">
+  <button class="lb-close" type="button" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button class="lb-prev" type="button" aria-label="上一张"><svg class="ic"><use href="#i-chev-left"/></svg></button>
+  <figure class="lb-figure" id="lb-figure">
+    <img class="lb-img" src="" alt="">
+    <video class="lb-video" controls playsinline preload="metadata" hidden></video>
+    <figcaption><div><b class="lb-cap"></b><small class="lb-credit"></small><a class="lb-src" id="lb-src" target="_blank" rel="noopener" hidden>观看原始视频 ↗</a></div><span class="lb-count"></span></figcaption>
+  </figure>
+  <button class="lb-next" type="button" aria-label="下一张"><svg class="ic"><use href="#i-chev-right"/></svg></button>
+</div>
+
+<!-- ===================== 致命错误提示 ===================== -->
+<div id="fatal"><div class="fatal-card"><div class="loader-seal">塔</div><h3>三维场景未能呈现</h3><p class="fatal-msg"></p><p class="fatal-sub">你仍可继续向下滚动阅读应县木塔的数据与图文说明。</p><button type="button" onclick="document.getElementById('fatal').classList.remove('show');document.getElementById('loader').classList.add('done')">继续阅读</button></div></div>
+
+<script src="./dist/app.js" defer></script>
+</body>
+</html>

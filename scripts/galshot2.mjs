@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'fs';
+const W = 1440, H = 1100;
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', args: ['--no-sandbox', '--disable-gpu-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', `--window-size=${W},${H}`], defaultViewport: { width: W, height: H } });
+const page = await browser.newPage();
+await page.goto('http://127.0.0.1:8765/index.html?view=overview&anim=0', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForFunction(() => document.body.classList.contains('ready'), { timeout: 120000, polling: 300 });
+await new Promise((r) => setTimeout(r, 1800));
+fs.mkdirSync('shots/gallery', { recursive: true });
+await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')); const el = document.querySelector('#section-gallery'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 10); });
+await new Promise((r) => setTimeout(r, 2200));
+await page.screenshot({ path: 'shots/gallery/all2.png' });
+await page.evaluate(() => document.querySelector('#gal-filters [data-cat="exterior"]').click());
+await new Promise((r) => setTimeout(r, 800));
+await page.screenshot({ path: 'shots/gallery/exterior.png' });
+console.log('done');
+await browser.close();

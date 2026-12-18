@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', args: ['--no-sandbox', '--disable-gpu-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', '--window-size=1280,800'], defaultViewport: { width: 1280, height: 800 } });
+const page = await browser.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+await page.goto('http://127.0.0.1:8765/index.html?view=overview&anim=0', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForFunction(() => document.body.classList.contains('ready'), { timeout: 120000, polling: 300 });
+await new Promise((r) => setTimeout(r, 2200));
+await page.mouse.click(728, 408, { clickCount: 1, delay: 20 });
+await new Promise((r) => setTimeout(r, 90));
+await page.mouse.click(728, 408, { clickCount: 1, delay: 20 });
+await new Promise((r) => setTimeout(r, 400));
+const st = await page.evaluate(() => ({ focus: __YX.state.focus, chip: document.getElementById('fc-title').textContent }));
+console.log('after two clicks', st);
+await browser.close();
